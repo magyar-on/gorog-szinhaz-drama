@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ókori Görög Színház és az Antigoné - Interaktív Feladatsor</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background: #f4f4f9; color: #333; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        h1, h2, h3 { color: #2c3e50; border-bottom: 2px solid #2c3e50; padding-bottom: 10px; }
+        .section { background: white; padding: 25px; margin-bottom: 30px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .task { margin-bottom: 25px; padding: 15px; border-left: 5px solid #3498db; background: #fafafa; }
+        .task-title { font-weight: bold; margin-bottom: 10px; color: #2980b9; display: block; }
+        input[type="text"], select { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        button { background: #27ae60; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #219150; }
+        .feedback { margin-top: 10px; font-weight: bold; display: none; }
+        .correct { color: green; }
+        .incorrect { color: red; }
+        table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+        table, th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background: #ecf0f1; }
+        .match-container { display: flex; justify-content: space-between; gap: 20px; }
+        .drop-zone { border: 2px dashed #bbb; padding: 10px; min-height: 40px; border-radius: 5px; background: white; }
+        .draggable { background: #3498db; color: white; padding: 5px 10px; margin: 5px; cursor: move; border-radius: 3px; display: inline-block; }
+        .image-placeholder { background: #eee; border: 1px solid #ccc; text-align: center; padding: 20px; margin: 10px 0; border-radius: 5px; }
+        .cloze-text { line-height: 2.5; }
+    </style>
+</head>
+<body>
+
+    <h1>Interaktív Tananyag: Ókori Görög Dráma és Színház</h1>
+    <p>Használd a feltöltött forrásokat a feladatok megoldásához!</p>
+
+    <div class="section">
+        <h2>1. Ókori színház és színjátszás</h2>
+
+        <div class="task">
+            <span class="task-title">1/A. Lyukas szöveg: A színház eredete</span>
+            <p class="cloze-text">
+                A görög dráma vallási szertartásokból, elsősorban <input type="text" id="q1"> ünnepeiből ered[cite: 2, 221]. 
+                A <input type="text" id="q2"> (tánctér) volt az a kör alakú tér, ahol a kar tartózkodott. 
+                A színészek <input type="text" id="q3"> viseltek, hogy érzelmeiket távolról is lássák[cite: 26, 156], 
+                lábukon pedig magasított talpú <input type="text" id="q4">-t hordtak[cite: 27, 264].
+            </p>
+            <button onclick="checkCloze()">Ellenőrzés</button>
+            <div id="f1" class="feedback"></div>
+        </div>
+
+        <div class="task">
+            <span class="task-title">1/B. Sorbarendezés: Egy tragédia szerkezeti egységei</span>
+            <p>Rendezd sorrendbe a tragédia részeit (írj számokat 1-5-ig)! [cite: 272-280]</p>
+            <input type="text" size="2" id="order1"> Kar bevonulása (parodosz)<br>
+            <input type="text" size="2" id="order2"> Nyitó dialógus (prologosz)<br>
+            <input type="text" size="2" id="order3"> Párbeszédes rész két kardal között (epeiszodion)<br>
+            <input type="text" size="2" id="order4"> Utolsó párbeszédes rész (exodosz)<br>
+            <input type="text" size="2" id="order5"> Kivonulási ének (exodikon)<br>
+            <button onclick="checkOrder()">Ellenőrzés</button>
+            <div id="f2" class="feedback"></div>
+        </div>
+
+        <div class="task">
+            <span class="task-title">1/C. Feleletválasztós: A görög színház jellemzői</span>
+            <p>Mely állítások igazak? (Jelölj be minden helyes választ!)</p>
+            <input type="checkbox" name="c1" value="1"> A színház szabadtéri volt (amfiteátrum) [cite: 20, 150]<br>
+            <input type="checkbox" name="c1" value="2"> Nők is felléphettek színészként [cite: 25, 155]<br>
+            <input type="checkbox" name="c1" value="3"> A szegényeknek az állam nézőpénzt fizetett [cite: 49, 179]<br>
+            <input type="checkbox" name="c1" value="4"> Az előadások kora reggeltől egész nap tartottak [cite: 44, 253]<br>
+            <button onclick="checkMulti()">Ellenőrzés</button>
+            <div id="f3" class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>2. A thébai mondakör</h2>
+
+        <div class="task">
+            <span class="task-title">2/A. Képes feladvány: A Szfinx rejtvénye</span>
+            <div class="image-placeholder">
+                                <p><i>"Reggel négy lábon, délben két lábon, este három lábon jár..."</i> [cite: 506]</p>
+            </div>
+            <p>Ki vagy mi a rejtvény megfejtése? <input type="text" id="q5"></p>
+            <button onclick="checkAnswer('q5', 'ember', 'f4')">Ellenőrzés</button>
+            <div id="f4" class="feedback"></div>
+        </div>
+
+        <div class="task">
+            <span class="task-title">2/B. Táblázat: Ki kicsoda a mondakörben? [cite: 484-527]</span>
+            <table>
+                <tr><th>Név</th><th>Szerepe a történetben</th></tr>
+                <tr><td>Laiosz</td><td><select id="t1"><option>---</option><option>Oidipusz apja, thébai király</option><option>Théba új királya az Antigonéban</option></select></td></tr>
+                <tr><td>Iokaszté</td><td><select id="t2"><option>---</option><option>Oidipusz anyja és felesége</option><option>A korinthoszi királyné</option></select></td></tr>
+                <tr><td>Eteoklész</td><td><select id="t3"><option>---</option><option>Polüneikész testvére, Thébát védte</option><option>Oidipusz vak kísérője</option></select></td></tr>
+            </table>
+            <button onclick="checkTable()">Ellenőrzés</button>
+            <div id="f5" class="feedback"></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>3. Szophoklész: Antigoné</h2>
+
+        <div class="task">
+            <span class="task-title">3/A. Párosítás: Értékrendek ütközése [cite: 326-351]</span>
+            <p>Párosítsd a szereplőt az általa képviselt elvvel!</p>
+            1. Antigoné - <input type="text" size="1" id="m1"> (A, B vagy C)<br>
+            2. Kreón - <input type="text" size="1" id="m2"><br>
+            3. Iszméné - <input type="text" size="1" id="m3"><br>
+            <div style="margin-top:10px; font-style: italic;">
+                A: Állami törvény, zsarnoki önkény<br>
+                B: Félelem a hatalomtól, behódolás<br>
+                C: Isteni törvények, lelkiismeret parancsa
+            </div>
+            <button onclick="checkMatch()">Ellenőrzés</button>
+            <div id="f6" class="feedback"></div>
+        </div>
+
+        <div class="task">
+            <span class="task-title">3/B. Fogalomfelismerés</span>
+            <p>Hogy hívjuk azt az <b>elvakult gőgöt</b>, amibe Kreón esik, és ami a bukásához vezet? [cite: 363, 437]<br>
+            Válasz: <input type="text" id="q6"></p>
+            <button onclick="checkAnswer('q6', 'hübrisz', 'f7')">Ellenőrzés</button>
+            <div id="f7" class="feedback"></div>
+        </div>
+
+        <div class="task">
+            <span class="task-title">3/C. Nyílt végű kérdés: Katarzis</span>
+            <p>Mi a katarzis lényege a görög drámák végén a néző számára? [cite: 116-121]</p>
+            <textarea id="q7" rows="3" style="width:100%"></textarea>
+            <button onclick="checkOpen()">Válasz megjelenítése</button>
+            <div id="f8" class="feedback" style="font-weight: normal;">
+                <b>Helyes válasz elemei:</b> A 'megtisztulás' élménye; kettős érzés: szánalom az értékpusztulás (hős halála) miatt és megkönnyebbülés, mert helyreáll az erkölcsi világrend.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkCloze() {
+            const a1 = document.getElementById('q1').value.toLowerCase().trim();
+            const a2 = document.getElementById('q2').value.toLowerCase().trim();
+            const a3 = document.getElementById('q3').value.toLowerCase().trim();
+            const a4 = document.getElementById('q4').value.toLowerCase().trim();
+            
+            if (a1.includes('dion') && a2 === 'orkesztra' && a3 === 'maszkot' && a4 === 'kothornosz') {
+                showFeedback('f1', 'Kiváló! Minden válasz helyes.', true);
+            } else {
+                showFeedback('f1', 'Hiba van a válaszok között. Segítség: orkesztra, kothornosz...', false);
+            }
+        }
+
+        function checkOrder() {
+            const vals = [
+                document.getElementById('order1').value,
+                document.getElementById('order2').value,
+                document.getElementById('order3').value,
+                document.getElementById('order4').value,
+                document.getElementById('order5').value
+            ];
+            if (vals.join(',') === '2,1,3,4,5') {
+                showFeedback('f2', 'Helyes sorrend!', true);
+            } else {
+                showFeedback('f2', 'Nem jó. A prologosz az első, az exodikon az utolsó.', false);
+            }
+        }
+
+        function checkMulti() {
+            const boxes = document.getElementsByName('c1');
+            if (boxes[0].checked && !boxes[1].checked && boxes[2].checked && boxes[3].checked) {
+                showFeedback('f3', 'Helyes! Csak férfiak játszhattak, a többi állítás igaz.', true);
+            } else {
+                showFeedback('f3', 'Próbáld újra! Vigyázz a nők szerepére.', false);
+            }
+        }
+
+        function checkAnswer(id, correct, feedbackId) {
+            const val = document.getElementById(id).value.toLowerCase().trim();
+            if (val === correct) {
+                showFeedback(feedbackId, 'Helyes!', true);
+            } else {
+                showFeedback(feedbackId, 'Nem pontos. Próbáld újra!', false);
+            }
+        }
+
+        function checkTable() {
+            const t1 = document.getElementById('t1').value;
+            const t2 = document.getElementById('t2').value;
+            const t3 = document.getElementById('t3').value;
+            if (t1.startsWith('Oidipusz apja') && t2.startsWith('Oidipusz anyja') && t3.startsWith('Polüneikész testvére')) {
+                showFeedback('f5', 'Tökéletes párosítások!', true);
+            } else {
+                showFeedback('f5', 'Valami nem stimmel a családfában.', false);
+            }
+        }
+
+        function checkMatch() {
+            const m1 = document.getElementById('m1').value.toUpperCase();
+            const m2 = document.getElementById('m2').value.toUpperCase();
+            const m3 = document.getElementById('m3').value.toUpperCase();
+            if (m1 === 'C' && m2 === 'A' && m3 === 'B') {
+                showFeedback('f6', 'Hibátlan!', true);
+            } else {
+                showFeedback('f6', 'Nem jó. Segítség: Antigoné-C, Kreón-A, Iszméné-B.', false);
+            }
+        }
+
+        function checkOpen() {
+            document.getElementById('f8').style.display = 'block';
+        }
+
+        function showFeedback(id, text, isCorrect) {
+            const el = document.getElementById(id);
+            el.innerText = text;
+            el.style.display = 'block';
+            el.className = isCorrect ? 'feedback correct' : 'feedback incorrect';
+        }
+    </script>
+</body>
+</html>
